@@ -1,0 +1,44 @@
+[package]
+name = "codetune-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "CLI de codetune: código fuente a música instrumental."
+
+[[bin]]
+name = "codetune"
+path = "src/main.rs"
+
+[dependencies]
+codetune-core = { path = "../core", version = "0.1.0" }
+codetune-theory = { path = "../theory", version = "0.1.0" }
+codetune-synth = { path = "../synth", version = "0.1.0" }
+codetune-arrange = { path = "../arrange", version = "0.1.0" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+indicatif = { workspace = true }
+ctrlc = { workspace = true }
+dialoguer = { workspace = true }
+console = { workspace = true }
+hound = { workspace = true }
+midly = { workspace = true }
+cpal = { version = "0.18", optional = true }
+
+[features]
+default = []
+live = ["dep:cpal"]
+
+[dev-dependencies]
+assert_cmd = { workspace = true }
+predicates = { workspace = true }
+tempfile = { workspace = true }
+serde_json = { workspace = true }

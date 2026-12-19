@@ -1,0 +1,43 @@
+# Perfil de reglas por defecto de codetune.
+# Copia este archivo, edítalo y pásalo con --rules codetune.toml.
+
+[music]
+key = "C"
+scale = "minor"
+tempo = 120
+time_signature = [4, 4]
+progression = ["i", "VI", "III", "VII"]
+seed = 1
+sample_rate = 44100
+octave = 3
+
+[arrange]
+loop_bars = 4
+max_polyphony = 6
+layers = { rhythm = 0.9, bass = 0.8, harmony = 0.55, melody = 0.85 }
+seed = 1
+
+[synth]
+master_gain = 0.8
+
+[by_value]
+"TODO" = { pitch = 0.95, duration = 0.5, velocity = 0.9, timbre = "lead", tags = ["todo"] }
+"FIXME" = { pitch = 0.05, duration = 0.5, velocity = 0.9, timbre = "bass", tags = ["todo"] }
+"42" = { pitch = 0.5, duration = 0.25, velocity = 0.8, timbre = "pluck", tags = ["answer"] }
+"main" = { pitch = 0.72, duration = 0.5, velocity = 0.95, timbre = "lead", tags = ["entry"] }
+
+[by_term]
+"keyword:if" = { pitch = 0.58, duration = 0.25, velocity = 0.8, timbre = "lead", tags = ["branch"] }
+"keyword:else" = { pitch = 0.42, duration = 0.25, velocity = 0.7, timbre = "lead", tags = ["branch"] }
+"keyword:for" = { pitch = 0.7, duration = 0.2, velocity = 0.85, timbre = "pluck", tags = ["loop"] }
+"keyword:while" = { pitch = 0.64, duration = 0.2, velocity = 0.85, timbre = "pluck", tags = ["loop"] }
+"keyword:loop" = { pitch = 0.76, duration = 0.2, velocity = 0.85, timbre = "pluck", tags = ["loop"] }
+"keyword:return" = { pitch = 0.32, duration = 0.4, velocity = 0.75, timbre = "pad", tags = ["return"] }
+"operator:+" = { pitch = 0.62, duration = 0.16, velocity = 0.6, timbre = "pluck", tags = ["math"] }
+"operator:-" = { pitch = 0.52, duration = 0.16, velocity = 0.6, timbre = "pluck", tags = ["math"] }
+"operator:*" = { pitch = 0.72, duration = 0.16, velocity = 0.65, timbre = "pluck", tags = ["math"] }
+"operator:=" = { pitch = 0.38, duration = 0.18, velocity = 0.55, timbre = "bass", tags = ["assign"] }
+"comment" = { pitch = 0.08, duration = 0.75, velocity = 0.25, timbre = "pad", tags = ["comment"] }
+"literal:string" = { pitch = 0.88, duration = 0.5, velocity = 0.5, timbre = "pad", tags = ["text"] }
+
+[defaults]

@@ -1,0 +1,12 @@
+target/
+output/
+.local/
+.cargo/
+vendor/
+.git/
+web/node_modules/
+web/dist/
+*.wav
+*.mid
+*.part
+codetune.toml

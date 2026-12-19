@@ -1,0 +1,26 @@
+# Imagen de la interfaz web: Vite build + servidor Axum en Alpine.
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY web/package.json web/package-lock.json ./
+RUN npm ci
+COPY web/ ./
+RUN npm run build
+
+FROM rust:1.93-alpine AS rust
+RUN apk add --no-cache musl-dev
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY crates ./crates
+COPY examples ./examples
+RUN cargo build --locked --release -p codetune-server
+
+FROM alpine:3.20
+RUN adduser -D -u 10001 codetune
+WORKDIR /app
+COPY --from=rust /src/target/release/codetune-server /usr/local/bin/codetune-server
+COPY --from=web /web/dist ./web/dist
+COPY examples ./examples
+USER codetune
+ENV CODETUNE_ADDR=0.0.0.0:8787
+EXPOSE 8787
+ENTRYPOINT ["codetune-server"]

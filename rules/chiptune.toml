@@ -1,0 +1,35 @@
+# Perfil "chiptune" 8-bit: timbres cortos y brillantes.
+
+[music]
+key = "A"
+scale = "minor"
+tempo = 150
+time_signature = [4, 4]
+progression = ["i", "iv", "VI", "V"]
+seed = 8
+sample_rate = 44100
+octave = 4
+
+[arrange]
+loop_bars = 2
+max_polyphony = 4
+layers = { rhythm = 0.95, bass = 0.85, harmony = 0.45, melody = 0.9 }
+seed = 8
+
+[synth]
+master_gain = 0.75
+
+[by_value]
+"TODO" = { pitch = 1.0, duration = 0.25, velocity = 0.95, timbre = "lead", tags = ["todo"] }
+"FIXME" = { pitch = 0.0, duration = 0.25, velocity = 0.95, timbre = "bass", tags = ["todo"] }
+
+[by_term]
+"keyword:if" = { pitch = 0.7, duration = 0.125, velocity = 0.85, timbre = "lead" }
+"keyword:for" = { pitch = 0.8, duration = 0.125, velocity = 0.9, timbre = "lead" }
+"keyword:return" = { pitch = 0.5, duration = 0.25, velocity = 0.8, timbre = "pluck" }
+"operator" = { pitch = 0.45, duration = 0.125, velocity = 0.7, timbre = "pluck" }
+"comment" = { pitch = 0.2, duration = 0.5, velocity = 0.2, timbre = "pad" }
+
+[defaults]
+"literal:number" = { pitch = 0.85, duration = 0.125, velocity = 0.75, timbre = "lead" }
+"literal:string" = { pitch = 0.9, duration = 0.25, velocity = 0.6, timbre = "lead" }

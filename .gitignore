@@ -1,0 +1,7 @@
+/target/
+/.local/
+/output/
+/vendor/
+/.cargo/vendor-config.toml
+/web/node_modules/
+/web/dist/
